@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { specializationData } from '../../data/SpecializationData';
 import * as d3 from 'd3-shape';
 import { ChartData } from '../../models/charts/ChartData';
 import { ChartValue } from '../../models/charts/ChartValue';
 import { GalleryData } from '../../models/charts/GalleryData';
+import { MagicService } from '../../service/MagicService';
 
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { SpecializationIconComponent } from '../specialization-icon/specialization-icon.component';
@@ -26,18 +26,19 @@ export class MagicChartGalleryComponent implements OnInit {
   yAxis: boolean = false;
   polarShape = d3.curveLinearClosed;
 
-  constructor() {}
+  constructor(private magicService: MagicService) {}
 
   onSelect(event: any) {}
 
-  ngOnInit(): void {
-    this.data = this.getSpecializationData();
+  async ngOnInit(): Promise<void> {
+    this.data = await this.getSpecializationData();
   }
 
-  getSpecializationData(): GalleryData[] {
+  async getSpecializationData(): Promise<GalleryData[]> {
     let data: GalleryData[] = [];
+    const specializationData = await this.magicService.getMagicData();
 
-    specializationData.forEach((spec) => {
+    specializationData.forEach((spec: any) => {
       const chartData: ChartData = new ChartData(spec.name, [
         new ChartValue('Angriff', spec.offensive),
         new ChartValue('Verteidigung', spec.defensive),

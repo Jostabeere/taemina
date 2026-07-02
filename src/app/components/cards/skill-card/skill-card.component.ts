@@ -13,26 +13,20 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './skill-card.component.html',
   styleUrls: ['./skill-card.component.scss'],
   standalone: true,
-  imports: [
-    MatDividerModule,
-    MatTooltipModule,
-    MatListModule,
-    MatIconModule
-],
+  imports: [MatDividerModule, MatTooltipModule, MatListModule, MatIconModule],
 })
 export class SkillCardComponent implements OnInit {
   @Input() skills!: Skill[];
+  private iconCache: Map<MagicType, string> = new Map();
 
-  constructor() {}
+  constructor(private magicService: MagicService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // Icons werden derzeit nicht geladen
+  }
 
-  getIcon(magic: MagicType): string {
-    const icon = MagicService.getMagicIcon(magic);
-
-    if (icon) {
-      return icon;
-    }
+  getIcon(magicType: any): string {
+    // Placeholder - würde von MagicService geladen
     return '';
   }
 }

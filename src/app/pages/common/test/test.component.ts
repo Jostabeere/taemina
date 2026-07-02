@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,11 +5,11 @@ import { MatDivider } from '@angular/material/divider';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
 import { RouterModule } from '@angular/router';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
-import { quizQuestions } from 'src/app/data/QuizData';
 import { Character } from 'src/app/models/character/Character';
 import { CharacterType } from 'src/app/models/character/CharacterType';
 import { QuizQuestion } from 'src/app/models/quiz/QuizQuestion';
 import { CharacterService } from 'src/app/service/CharacterService';
+import { QuizService } from 'src/app/service/QuizService';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogComponent } from 'src/app/components/dialog/dialog.component';
 
@@ -26,13 +25,24 @@ import { DialogComponent } from 'src/app/components/dialog/dialog.component';
     MatDivider,
     RouterModule,
     MatButtonModule,
-    FormsModule
-],
+    FormsModule,
+  ],
 })
 export class TestComponent {
-  readonly questions: QuizQuestion[] = quizQuestions;
+  readonly questions: QuizQuestion[] = [];
   result: Character | undefined;
   readonly dialog = inject(MatDialog);
+
+  constructor(
+    private characterService: CharacterService,
+    private quizService: QuizService,
+  ) {
+    this.loadQuizQuestions();
+  }
+
+  private async loadQuizQuestions(): Promise<void> {
+    (this as any).questions = await this.quizService.getAll();
+  }
 
   openDialog(): void {
     const dialogRef = this.dialog.open(DialogComponent, {
@@ -77,11 +87,14 @@ export class TestComponent {
         });
     });
 
-    console.log('results ' + results.map((r) => r.count + ' ' + r.character));
+    this.getCharacterResult(this.getHighestRatedCharacter(results));
+  }
 
-    this.result = CharacterService.getCharacterByCharacterType(
-      this.getHighestRatedCharacter(results)
-    );
+  private async getCharacterResult(
+    characterType: CharacterType,
+  ): Promise<void> {
+    this.result =
+      await this.characterService.getCharacterByCharacterType(characterType);
     this.openDialog();
   }
 
@@ -89,11 +102,11 @@ export class TestComponent {
     results: {
       character: CharacterType;
       count: number;
-    }[]
+    }[],
   ): CharacterType {
     const maxElem = results.reduce(function (
       prev: { character: CharacterType; count: number },
-      current: { character: CharacterType; count: number }
+      current: { character: CharacterType; count: number },
     ) {
       return prev.count > current.count ? prev : current;
     });
@@ -101,21 +114,13 @@ export class TestComponent {
   }
 
   onChange(optionId: number, questionId: number, characters: CharacterType[]) {
-    console.log(
-      'option id ' + optionId + ', question id ' + questionId + ' ' + characters
-    );
-
     var existingElement = this.currentSelection.find(
-      (el) => el.questionId == questionId
+      (el) => el.questionId == questionId,
     );
     if (existingElement) {
       existingElement.characters = characters;
     } else {
       this.currentSelection.push({ questionId, characters });
     }
-    console.log(
-      'currentSelection ' +
-        this.currentSelection.map((r) => r.questionId + ' ' + r.characters)
-    );
   }
 }

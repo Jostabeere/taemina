@@ -29,16 +29,20 @@ import { CharactersTableComponent } from 'src/app/components/table/characters-ta
     MatMenuModule,
     MatTooltipModule,
     PageContentHeaderComponent,
-    CharactersTableComponent
-],
+    CharactersTableComponent,
+  ],
 })
 export class CharactersComponent implements OnInit {
   characters: Character[] = [];
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private characterService: CharacterService,
+  ) {}
 
-  ngOnInit(): void {
-    this.characters = CharacterService.getAllCharacters();
+  async ngOnInit(): Promise<void> {
+    this.characters = await this.characterService.getAllCharacters();
   }
 
   routeToCharacterShowCase(): void {

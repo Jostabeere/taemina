@@ -1,9 +1,8 @@
-
 import { Component, OnInit } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
-import { specializationData } from 'src/app/data/SpecializationData';
 import { Specialization } from 'src/app/models/Specialization';
+import { MagicService } from 'src/app/service/MagicService';
 
 @Component({
   selector: 'app-sources',
@@ -13,9 +12,11 @@ import { Specialization } from 'src/app/models/Specialization';
   imports: [MatIcon, PageContentHeaderComponent],
 })
 export class SourcesComponent implements OnInit {
-  specializations: Specialization[] = specializationData;
+  specializations: Specialization[] = [];
 
-  constructor() {}
+  constructor(private magicService: MagicService) {}
 
-  ngOnInit(): void {}
+  async ngOnInit(): Promise<void> {
+    this.specializations = await this.magicService.getMagicData();
+  }
 }

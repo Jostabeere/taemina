@@ -9,6 +9,13 @@
 # dependencies
 /node_modules
 
+# environment variables
+.env
+src/environments/environment.local.ts
+
+# legacy data
+src/assets/legacy-data/
+
 /info_sources
 
 # profiling files

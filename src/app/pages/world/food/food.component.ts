@@ -1,4 +1,3 @@
-
 import { Food } from '../../../models/food/Food';
 import { FoodService } from './../../../service/FoodService';
 import { Component, OnInit } from '@angular/core';
@@ -16,9 +15,9 @@ import { AvatarCardComponent } from 'src/app/components/cards/avatar-card/avatar
 export class FoodComponent implements OnInit {
   foods: Food[] = [];
 
-  constructor() {}
+  constructor(private foodService: FoodService) {}
 
-  ngOnInit(): void {
-    this.foods = FoodService.getAll();
+  async ngOnInit(): Promise<void> {
+    this.foods = await this.foodService.getAll();
   }
 }

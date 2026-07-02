@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { CardComponent } from 'src/app/components/cards/card/card.component';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
@@ -13,15 +12,15 @@ import { AnimalService } from 'src/app/service/AnimalService';
   imports: [
     CardComponent,
     PageContentHeaderComponent,
-    PageContentHeaderComponent
-],
+    PageContentHeaderComponent,
+  ],
 })
 export class AnimalsComponent implements OnInit {
   animals: Animal[] = [];
 
-  constructor() {}
+  constructor(private animalService: AnimalService) {}
 
-  ngOnInit(): void {
-    this.animals = AnimalService.getAllAnimals();
+  async ngOnInit(): Promise<void> {
+    this.animals = await this.animalService.getAllAnimals();
   }
 }

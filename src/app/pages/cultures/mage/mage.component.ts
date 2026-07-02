@@ -1,21 +1,16 @@
-
 import { Component, OnInit } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
 import { FactTableComponent } from 'src/app/components/table/fact-table/fact-table.component';
-import { figuresOfSpeech } from 'src/app/data/Definitions';
 import { Fact } from 'src/app/models/facts/Fact';
+import { FiguresOfSpeechService } from 'src/app/service/FiguresOfSpeechService';
 
 @Component({
   selector: 'app-mage',
   templateUrl: './mage.component.html',
   styleUrls: ['./mage.component.scss'],
   standalone: true,
-  imports: [
-    MatListModule,
-    FactTableComponent,
-    PageContentHeaderComponent
-],
+  imports: [MatListModule, FactTableComponent, PageContentHeaderComponent],
 })
 export class MageComponent implements OnInit {
   months: string[] = [
@@ -33,9 +28,12 @@ export class MageComponent implements OnInit {
     "Bär 'Bamalper balbae' (Dezember)",
   ];
 
-  facts: Fact[] = figuresOfSpeech;
+  facts: Fact[] = [];
 
-  constructor() {}
+  constructor(private figuresOfSpeechService: FiguresOfSpeechService) {}
 
-  ngOnInit(): void {}
+  async ngOnInit(): Promise<void> {
+    const figuresOfSpeech = await this.figuresOfSpeechService.getAll();
+    this.facts = figuresOfSpeech as Fact[];
+  }
 }

@@ -16,8 +16,8 @@ import { PageContentHeaderComponent } from 'src/app/components/header/page-conte
     MatFormFieldModule,
     MatTableModule,
     MatSortModule,
-    PageContentHeaderComponent
-],
+    PageContentHeaderComponent,
+  ],
   selector: 'app-glossary',
   templateUrl: './glossary.component.html',
   styleUrls: ['./glossary.component.scss'],
@@ -30,14 +30,17 @@ export class GlossaryComponent implements OnInit, AfterViewInit {
 
   @ViewChild(MatSort) sort: MatSort = new MatSort();
 
-  constructor(private _liveAnnouncer: LiveAnnouncer) {}
+  constructor(
+    private _liveAnnouncer: LiveAnnouncer,
+    private definitionService: DefinitionService,
+  ) {}
 
-  ngOnInit(): void {
-    this.definitions = DefinitionService.getAll();
+  async ngOnInit(): Promise<void> {
+    this.definitions = await this.definitionService.getAll();
+    this.dataSource.data = this.definitions;
   }
 
   ngAfterViewInit() {
-    this.dataSource = new MatTableDataSource(this.definitions);
     this.dataSource.sort = this.sort;
   }
 }

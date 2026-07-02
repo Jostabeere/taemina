@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  supabaseUrl: process.env['SUPABASE_URL'] || '${TAEMINA_DATABASE_URL}',
+  supabaseKey: process.env['SUPABASE_KEY'] || '${TAEMINA_DATABASE_KEY}',
+  supabaseTable: 'animals',
 };
 
 /*

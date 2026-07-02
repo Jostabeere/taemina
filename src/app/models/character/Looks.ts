@@ -1,4 +1,4 @@
-import {CharacterColor} from "./CharacterColor";
+import { CharacterColor } from './CharacterColor';
 
 export class Looks {
   hairColor: CharacterColor;
@@ -8,7 +8,14 @@ export class Looks {
   body?: string;
   face?: string;
 
-  constructor(hairColor: CharacterColor, eyeColor: CharacterColor, skinColor: CharacterColor, accessory: string, body: string, face: string) {
+  constructor(
+    hairColor: CharacterColor,
+    eyeColor: CharacterColor,
+    skinColor?: CharacterColor,
+    accessory?: string,
+    body?: string,
+    face?: string,
+  ) {
     this.hairColor = hairColor;
     this.eyeColor = eyeColor;
     this.skinColor = skinColor;

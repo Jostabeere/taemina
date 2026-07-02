@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, OnInit } from '@angular/core';
 import {
   MatHeaderCell,
   MatHeaderCellDef,
@@ -7,7 +7,6 @@ import {
   MatTableModule,
 } from '@angular/material/table';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { characters } from '../../../data/Characters';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { CharacterService } from 'src/app/service/CharacterService';
 import { HeaderRowOutlet } from '@angular/cdk/table';
@@ -37,16 +36,24 @@ import { RouterModule } from '@angular/router';
     MatTooltipModule,
     CharacterIconComponent,
     MatTable,
-    RouterModule
-],
+    RouterModule,
+  ],
 })
-export class CharactersTableComponent implements AfterViewInit {
+export class CharactersTableComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['magic', 'firstName', 'lastName'];
-  dataSource = new MatTableDataSource(CharacterService.getAllCharacters());
+  dataSource = new MatTableDataSource<any>([]);
 
   @ViewChild(MatSort) sort: MatSort = new MatSort();
 
-  constructor(private _liveAnnouncer: LiveAnnouncer) {}
+  constructor(
+    private _liveAnnouncer: LiveAnnouncer,
+    private characterService: CharacterService,
+  ) {}
+
+  async ngOnInit(): Promise<void> {
+    const characters = await this.characterService.getAllCharacters();
+    this.dataSource.data = characters;
+  }
 
   ngAfterViewInit() {
     this.dataSource.sort = this.sort;

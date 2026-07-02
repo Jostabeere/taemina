@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { MagicType } from '../../models/magic/MagicType';
 import { MagicService } from '../../service/MagicService';
 import { Specialization } from '../../models/Specialization';
-import { specializationData } from '../../data/SpecializationData';
 
 import { MatTooltipModule, TooltipComponent } from '@angular/material/tooltip';
 import { MatIcon } from '@angular/material/icon';
@@ -17,11 +16,13 @@ import { MatIcon } from '@angular/material/icon';
 export class CharacterIconComponent implements OnInit {
   @Input() magicType!: MagicType;
 
-  specialization: Specialization | undefined = specializationData[0];
+  specialization: Specialization | undefined;
 
-  constructor() {}
+  constructor(private magicService: MagicService) {}
 
-  ngOnInit(): void {
-    this.specialization = MagicService.getSpecializationByMagic(this.magicType);
+  async ngOnInit(): Promise<void> {
+    this.specialization = await this.magicService.getSpecializationByMagic(
+      this.magicType,
+    );
   }
 }
