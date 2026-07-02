@@ -10,7 +10,7 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { NgxEchartsModule } from 'ngx-echarts';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
 import { CharactersTableComponent } from 'src/app/components/table/characters-table/characters-table.component';
 
@@ -24,7 +24,7 @@ import { CharactersTableComponent } from 'src/app/components/table/characters-ta
     MatIconModule,
     MatGridListModule,
     MatSortModule,
-    NgxChartsModule,
+    NgxEchartsModule,
     MatSliderModule,
     MatTableModule,
     MatMenuModule,

@@ -5,7 +5,7 @@ import { ChartValue } from '../../models/charts/ChartValue';
 import { GalleryData } from '../../models/charts/GalleryData';
 import { MagicService } from '../../service/MagicService';
 
-import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { NgxEchartsModule } from 'ngx-echarts';
 import { SpecializationIconComponent } from '../specialization-icon/specialization-icon.component';
 
 @Component({
@@ -14,7 +14,7 @@ import { SpecializationIconComponent } from '../specialization-icon/specializati
   styleUrls: ['./magic-chart-gallery.component.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgxChartsModule, SpecializationIconComponent],
+  imports: [NgxEchartsModule, SpecializationIconComponent],
 })
 export class MagicChartGalleryComponent implements OnInit {
   data: GalleryData[] = [];
@@ -26,6 +26,29 @@ export class MagicChartGalleryComponent implements OnInit {
   xAxis: boolean = true;
   yAxis: boolean = false;
   polarShape = d3.curveLinearClosed;
+
+  // ECharts option helper
+  getChartOptions(galleryData: GalleryData) {
+    const values = galleryData.chartData.series.map((v: any) => v.value);
+    const indicators = galleryData.chartData.series.map((v: any) => ({ name: v.name, max: Math.max(...values, 10) }));
+
+    return {
+      title: { text: galleryData.specialization.name },
+      tooltip: {},
+      radar: { indicator: indicators },
+      series: [
+        {
+          type: 'radar',
+          data: [
+            {
+              value: values,
+              name: galleryData.specialization.name,
+            },
+          ],
+        },
+      ],
+    };
+  }
 
   constructor(private magicService: MagicService) {}
 
