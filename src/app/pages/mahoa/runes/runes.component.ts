@@ -1,5 +1,5 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSortModule } from '@angular/material/sort';
@@ -12,6 +12,7 @@ import { PageContentHeaderComponent } from 'src/app/components/header/page-conte
   templateUrl: './runes.component.html',
   styleUrls: ['./runes.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatTable,
     PageContentHeaderComponent,

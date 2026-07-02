@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
 import { FactTableComponent } from 'src/app/components/table/fact-table/fact-table.component';
@@ -10,6 +10,7 @@ import { FiguresOfSpeechService } from 'src/app/service/FiguresOfSpeechService';
   templateUrl: './mage.component.html',
   styleUrls: ['./mage.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatListModule, FactTableComponent, PageContentHeaderComponent],
 })
 export class MageComponent implements OnInit {

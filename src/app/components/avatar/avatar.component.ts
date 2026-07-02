@@ -1,5 +1,5 @@
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Character } from 'src/app/models/character/Character';
 
 @Component({
@@ -7,6 +7,7 @@ import { Character } from 'src/app/models/character/Character';
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 export class AvatarComponent implements OnInit {

@@ -64,7 +64,7 @@
       <app-card heading="Aussehen">
         <app-looks-card
           [looks]="looks"
-          [symbol]="specialization?.iconName"
+          [symbol]="$safeNavigationMigration(specialization?.iconName)"
         ></app-looks-card>
       </app-card>
     }

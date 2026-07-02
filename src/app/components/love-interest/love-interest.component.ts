@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { LoveInterest } from '../../models/character/LoveInterest';
 import { ThinSliderComponent } from '../thin-slider/thin-slider.component';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,6 +9,7 @@ import { MatTooltip } from '@angular/material/tooltip';
   templateUrl: './love-interest.component.html',
   styleUrls: ['./love-interest.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ThinSliderComponent, MatIconModule, MatTooltip],
 })
 export class LoveInterestComponent implements OnInit {

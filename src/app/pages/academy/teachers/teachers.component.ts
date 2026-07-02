@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AvatarComponent } from 'src/app/components/avatar/avatar.component';
@@ -16,6 +16,7 @@ import { CharacterToMagicSubjectService } from 'src/app/service/CharacterToMagic
     AvatarComponent,
   ],
   templateUrl: './teachers.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './teachers.component.scss',
 })
 export class TeachersComponent implements OnInit {

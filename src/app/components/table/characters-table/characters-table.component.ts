@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ViewChild, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   MatHeaderCell,
   MatHeaderCellDef,
@@ -24,6 +24,7 @@ import { RouterModule } from '@angular/router';
   templateUrl: './characters-table.component.html',
   styleUrls: ['./characters-table.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatHeaderCell,
     MatHeaderCellDef,

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Skill } from '../../../models/Skill';
 import { MagicType } from '../../../models/magic/MagicType';
 import { MagicService } from '../../../service/MagicService';
@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './skill-card.component.html',
   styleUrls: ['./skill-card.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatDividerModule, MatTooltipModule, MatListModule, MatIconModule],
 })
 export class SkillCardComponent implements OnInit {

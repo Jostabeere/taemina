@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AvatarComponent } from '../../avatar/avatar.component';
 
 import { MatCard } from '@angular/material/card';
@@ -8,6 +8,7 @@ import { MatCard } from '@angular/material/card';
   templateUrl: './avatar-card.component.html',
   styleUrls: ['./avatar-card.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AvatarComponent, MatCard],
 })
 export class AvatarCardComponent implements OnInit {

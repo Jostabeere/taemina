@@ -5,6 +5,7 @@ import {
   HostListener,
   OnInit,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { PageContentHeaderComponent } from 'src/app/components/header/page-content-header/page-content-header.component';
@@ -14,6 +15,7 @@ import { PageContentHeaderComponent } from 'src/app/components/header/page-conte
   imports: [MatTooltipModule, PageContentHeaderComponent],
   selector: 'app-map',
   templateUrl: './map.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./map.component.scss'],
 })
 export class MapComponent implements OnInit {

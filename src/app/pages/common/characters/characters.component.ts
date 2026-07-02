@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Character } from 'src/app/models/character/Character';
 import { CharacterService } from 'src/app/service/CharacterService';
@@ -19,6 +19,7 @@ import { CharactersTableComponent } from 'src/app/components/table/characters-ta
   templateUrl: './characters.component.html',
   styleUrls: ['./characters.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatIconModule,
     MatGridListModule,

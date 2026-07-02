@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as d3 from 'd3-shape';
 import { ChartData } from '../../models/charts/ChartData';
 import { ChartValue } from '../../models/charts/ChartValue';
@@ -13,6 +13,7 @@ import { SpecializationIconComponent } from '../specialization-icon/specializati
   templateUrl: './magic-chart-gallery.component.html',
   styleUrls: ['./magic-chart-gallery.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgxChartsModule, SpecializationIconComponent],
 })
 export class MagicChartGalleryComponent implements OnInit {

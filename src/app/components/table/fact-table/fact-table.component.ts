@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import {
   MatCell,
   MatHeaderCell,
@@ -18,6 +18,7 @@ import { MatGridList } from '@angular/material/grid-list';
   templateUrl: './fact-table.component.html',
   styleUrls: ['./fact-table.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatHeaderCell,
     MatTable,

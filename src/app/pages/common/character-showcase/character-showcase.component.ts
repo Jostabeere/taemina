@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardContent, MatCardModule } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
@@ -32,6 +32,7 @@ import { LoveInterest } from 'src/app/models/character/LoveInterest';
   templateUrl: './character-showcase.component.html',
   styleUrls: ['./character-showcase.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AvatarCardComponent,
     LoveInterestComponent,

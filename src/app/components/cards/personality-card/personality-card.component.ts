@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Specialization } from 'src/app/models/Specialization';
 import { Character } from '../../../models/character/Character';
 import { MatDivider } from '@angular/material/divider';
@@ -11,6 +11,7 @@ import { SpecializationIconComponent } from '../../specialization-icon/specializ
   templateUrl: './personality-card.component.html',
   styleUrls: ['./personality-card.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatDivider, MatIcon, SpecializationIconComponent],
 })
 export class PersonalityCardComponent implements OnInit {
