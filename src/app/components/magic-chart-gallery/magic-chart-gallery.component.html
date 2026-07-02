@@ -1,9 +1,11 @@
 @for (galleryData of data; track galleryData; let i = $index) {
   <div class="chartWrapper">
     <div class="chartHeader">
-      <app-specialization-icon [specialization]="galleryData.specialization" [showLabel]=true></app-specialization-icon>
+      <app-specialization-icon
+        [specialization]="galleryData.specialization"
+        [showLabel]="true"
+      ></app-specialization-icon>
     </div>
     <div echarts [options]="getChartOptions(galleryData)" class="echart"></div>
   </div>
 }
-

@@ -8,6 +8,8 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app/app-routing.module';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient, withXhr } from '@angular/common/http';
+import * as echarts from 'echarts';
+import { NGX_ECHARTS_CONFIG } from 'ngx-echarts';
 
 if (environment.production) {
   enableProdMode();
@@ -19,5 +21,6 @@ bootstrapApplication(AppComponent, {
     provideRouter(routes),
     provideAnimations(),
     provideHttpClient(withXhr()),
+    { provide: NGX_ECHARTS_CONFIG, useValue: { echarts } },
   ],
 });

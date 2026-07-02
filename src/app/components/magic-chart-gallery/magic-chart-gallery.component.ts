@@ -30,10 +30,12 @@ export class MagicChartGalleryComponent implements OnInit {
   // ECharts option helper
   getChartOptions(galleryData: GalleryData) {
     const values = galleryData.chartData.series.map((v: any) => v.value);
-    const indicators = galleryData.chartData.series.map((v: any) => ({ name: v.name, max: Math.max(...values, 10) }));
+    const indicators = galleryData.chartData.series.map((v: any) => ({
+      name: v.name,
+      max: Math.max(...values, 10),
+    }));
 
     return {
-      title: { text: galleryData.specialization.name },
       tooltip: {},
       radar: { indicator: indicators },
       series: [

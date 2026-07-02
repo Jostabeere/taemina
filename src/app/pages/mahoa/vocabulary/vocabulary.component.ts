@@ -1,4 +1,3 @@
-
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatIconModule } from '@angular/material/icon';
@@ -25,8 +24,8 @@ import { PageContentHeaderComponent } from 'src/app/components/header/page-conte
     MatTableModule,
     MatMenuModule,
     MatTooltipModule,
-    PageContentHeaderComponent
-],
+    PageContentHeaderComponent,
+  ],
 })
 export class VocabularyComponent implements OnInit {
   displayedColumns: string[] = ['word', 'translation', 'meaning'];
