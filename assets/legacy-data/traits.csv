@@ -1,0 +1,94 @@
+characterType,trait,extent,icon,positive
+sora,freundlich,always,groups,true
+sora,quirlig,often,sentiment_very_satisfied,true
+sora,zielstrebig,sometimes,trending_up,true
+sora,naiv,sometimes,cruelty_free,false
+sora,nachtragend,often,psychology_alt,false
+sora,ungehalten,sometimes,fmd_bad,false
+sora,verunsichert,often,question_mark,false
+adryan,regelbewusst,often,straighten,true
+adryan,wachsam,often,crisis_alert,true
+adryan,distanziert,often,safety_divider,false
+adryan,reizbar,always,sentiment_dissatisfied,false
+valda,freundlich,often,mood,true
+valda,lustig,often,campaign,true
+valda,hilfsbereit,always,handshake,false
+valda,naiv,sometimes,cruelty_free,false
+valda,sprüht vor Intelligenz,sometimes,psychology_alt,false
+valda,tollpatsch,often,format_color_fill,false
+ivy,ehrlich,always,thumbs_up_down,true
+ivy,Pflanzenfan,always,nest_eco_leaf,true
+ivy,direkt,always,campaign,false
+ivy,hasst Tiere,always,cruelty_free,false
+thea,intelligent,always,emoji_objects,true
+thea,nett,always,volunteer_activism,true
+thea,zurückhaltend,always,fence,false
+halona,ehrgeizig,always,fitness_center,true
+halona,social butterfly,sometimes,diversity_3,true
+halona,opportunistisch,often,diversity_1,false
+halona,sadistisch,often,crisis_alert,false
+halona,stur,sometimes,fmd_bad,false
+lior,freundlich,often,mood,true
+lior,sanft,often,emoji_nature,true
+lior,privat,always,brightness_4,false
+lior,misstrauisch,sometimes,live_help,false
+albert,elegant,always,waving_hand,true
+albert,aufmerksam,often,travel_explore,true
+albert,arrogant,sometimes,self_improvement,false
+albert,weltfremd,often,dinner_dining,false
+brian,Schleimer,often,spatial_tracking,true
+brian,tierlieb,always,pets,true
+brian,intrigant,sometimes,hearing,false
+brian,Lügner,sometimes,rule,false
+marcellus,treu,always,volunteer_activism,true
+marcellus,diplomatisch,always,handshake,true
+marcellus,ehrgeizig,always,fitness_center,true
+marcellus,eingebildet,sometimes,self_improvement,false
+marcellus,hitzig,sometimes,local_fire_department,false
+elea,beliebt,always,self_improvement,true
+elea,harmlos,always,nest_eco_leaf,true
+elea,unbeholfen,always,campaign,false
+elea,berechnend,always,cruelty_free,false
+philou,angepasst,always,self_improvement,true
+philou,unauffällig,always,nest_eco_leaf,true
+peppi,umsorgend,often,escalator_warning,true
+peppi,temperamentvoll,often,local_fire_department,true
+peppi,verträgt keine Kritik,sometimes,sms_failed,false
+peppi,hasst Streiche,always,send,false
+valin,witzig,always,celebration,true
+valin,charismatisch,often,campaign,true
+valin,Blödsinn im Kopf,always,emoji_objects,false
+valin,faul,sometimes,king_bed,false
+bayu,naiv,always,cruelty_free,true
+bayu,tapfer,often,front_hand,true
+bayu,kampflustig,often,local_fire_department,false
+bayu,nimmersatt,always,restaurant_menu,false
+bayu,laut,sometimes,campaign,false
+bayu,faul,sometimes,chair,false
+daphne,brav,always,school,true
+daphne,Klatsch & Tratsch,often,campaign,true
+daphne,unsicher,always,record_voice_over,false
+fenris,charismatisch,sometimes,campaign,true
+fenris,emotionslos,often,sentiment_neutral,false
+ervin,gefasst,sometimes,handshake,true
+ervin,nervös,often,mood,true
+ervin,vorsichtig,often,campaign,false
+kroetensang,euphorisch,sometimes,handshake,true
+kroetensang,ulkig,often,psychology_alt,false
+lavender,kompetent,always,school,true
+sinkwurz,wohlmeinend,sometimes,child_care,true
+sinkwurz,verpeilt,sometimes,psychology_alt,true
+sinkwurz,streng,rarely,arrow_right_alt,false
+rabenwind,locker,sometimes,celebration,true
+rabenwind,motivierend,often,mood,true
+rabenwind,kann gut erklären,often,campaign,true
+schnarchmuetz,müde,sometimes,night_shelter,true
+chun,modisch,always,hive,true
+goldbaum,lethargisch,always,night_shelter,false
+goldbaum,apathisch,sometimes,psychology_alt,false
+arashi,tierlieb,always,pets,true
+erlen,selbstzufrieden,always,thumb_up,true
+erlen,skrupellos,always,delete,false
+erlen,machthungrig,always,work,false
+sturmlaeufer,still,always,sms,true
+fin,unsicher,always,sms,false

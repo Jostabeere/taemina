@@ -1,0 +1,13 @@
+name,icon,iconName,color,offensive,defensive,support,prestige,magic,weakness,description
+Feuer,local_fire_department,Flamme,fire,9,4,4,9,Feuer,Wasser,"Glutmagie, Flammen, Inferno, Funken."
+Wasser,water_drop,Tropfen,water,3,5,9,10,Wasser,Pflanzen,"Regen, Eis, Nebel."
+Erde,landscape,Berg,earth,3,10,4,5,Erde,,"Landrutsch, Felsen, Sand, Geröll."
+Luft,air,Wolke,air,5,3,6,8,Luft,,"Wind, Flug, Wärme, Kälte, Luftzusammensetzung."
+Pflanzen,filter_vintage,Blatt,plant,4,6,9,10,Pflanzen,,"Wachstum, Verdorren, Wurzeln, Reife."
+Licht,brightness_7,Sonne,light,1,4,9,6,Licht,,"Illusionsmagie, Funkeln, Strahlen, Blenden, Enthüllung."
+Schatten,dark_mode,Mond,shadow,10,6,1,1,Schatten,Licht,"Dunkle Energie, Dämonologie, Nekromantie."
+Zeit,schedule,Uhr,time,2,4,10,10,Zeit,Glück,"Beschleunigung, Stopp, Wiederherstellung."
+Glück,casino,Würfel,luck,4,6,5,6,Glück,,"Zufälle, Pech, Wahrheit."
+Verstärkung,back_hand,Hand,enhancement,5,5,7,9,Verstärkung,,"Schutzzauber, Gegenzauber, Verzauberungen, Schwerkraft."
+Empathie,favorite,Herz,empathy,3,3,8,4,Empathie,,"Paktmagie, Emotionskontrolle, Gedankenlesen, Agonie, Beschwichtigung."
+Gestalt,device_hub,Formen,metamorphosis,4,8,9,6,Gestalt,,"Beschwörung, Veränderung, Herbeizaubern, Transmutation."

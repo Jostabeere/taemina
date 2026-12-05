@@ -1,0 +1,8 @@
+characterType,petName,petDescription,petIcon,petImage
+sora,Azrael,"In ihrer Kette ist ein ist magischer Beschützer in Form einer Schimmereule. Wird mit einem speziellen Zauber lebendig.",pets,assets/img/creature/azrael.webp
+adryan,Baghira,"Ein dicker Katzenfamiliar, der meistens noch schlechtere Laune hat als sein Besitzer.",,assets/img/creature/baghira.jpg
+thea,Renesmee,"Ein zutraulicher Kolibrifamiliar.",pets,assets/img/creature/kolibri.jpg
+halona,Krähe,"Ein vernachlässigter, unglücklicher Familiar, der in ihrer Haarspange haust.",pets,assets/img/creature/crow.jpg
+albert,Arget,"Ein junger Drachenfamiliar, der in einem langen Ohrring sitzt.",pets,assets/img/creature/arget.jpg
+elea,Liebling,"Ein wunderschöner Schmetterlingsfamilar.",pets,assets/img/creature/liebling.jpg
+fin,Poseidon,Ein Walfischfamiliar.,,assets/img/creature/whale.jpg
